@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroNaval English - ESP for Aviation & Navy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            300: '#9fb3c8',
+                            500: '#334e68',
+                            700: '#243b53',
+                            900: '#102a43',
+                        },
+                        aero: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        .chat-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-container::-webkit-scrollbar-thumb {
+            background-color: #334e68;
+            border-radius: 10px;
+        }
+        .radar-bg {
+            background-image: radial-gradient(circle at center, rgba(14, 165, 233, 0.1) 0%, transparent 70%),
+                              repeating-radial-gradient(circle at center, transparent 0, transparent 40px, rgba(56, 189, 248, 0.1) 40px, rgba(56, 189, 248, 0.1) 41px);
+        }
+    </style>
+</head>
+<body class="bg-navy-50 text-gray-800 font-sans antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-navy-900 text-white p-4 shadow-lg sticky top-0 z-50 border-b border-aero-500">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="text-2xl font-bold flex items-center gap-3 tracking-wider">
+                <i class="fa-solid fa-plane-departure text-aero-400"></i> AeroNaval English
+            </div>
+            <div class="hidden md:flex gap-6 font-medium">
+                <a href="#home" class="hover:text-aero-400 transition">Briefing</a>
+                <a href="#vocabulary" class="hover:text-aero-400 transition">Vocabulary</a>
+                <a href="#simulator" class="hover:text-aero-400 transition">Comms Simulator</a>
+                <a href="#evaluation" class="hover:text-aero-400 transition">Assessment</a>
+                <a href="#challenges" class="hover:text-aero-400 transition">Challenges</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero / Objectives Section -->
+    <section id="home" class="py-20 bg-gradient-to-b from-navy-700 to-navy-900 text-white relative overflow-hidden radar-bg">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <span class="text-aero-400 font-bold tracking-widest uppercase text-sm mb-2 block">English for Specific Purposes (ESP)</span>
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">Master Technical English for <span class="text-aero-400">Aviation & Naval</span> Operations</h1>
+                <p class="text-xl mb-10 text-navy-100 font-light">Clear communication saves lives. Enhance your operational vocabulary and practice real-time radio protocols.</p>
+                
+                <div class="grid md:grid-cols-2 gap-6 text-left">
+                    <div class="bg-navy-900/60 p-6 rounded-xl backdrop-blur-md border border-navy-500/50 hover:border-aero-400/50 transition">
+                        <h3 class="text-xl font-semibold mb-4 text-aero-400"><i class="fa-solid fa-crosshairs mr-2"></i> Mission Objectives</h3>
+                        <ul class="list-none space-y-3 text-md text-navy-50">
+                            <li><i class="fa-solid fa-check text-aero-500 mr-2"></i> Master critical vocabulary for maritime and aeronautical contexts.</li>
+                            <li><i class="fa-solid fa-check text-aero-500 mr-2"></i> Execute standard radio communication protocols.</li>
+                            <li><i class="fa-solid fa-check text-aero-500 mr-2"></i> Negotiate clearances and report status to ATC/Command.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-navy-900/60 p-6 rounded-xl backdrop-blur-md border border-navy-500/50 hover:border-aero-400/50 transition">
+                        <h3 class="text-xl font-semibold mb-4 text-aero-400"><i class="fa-solid fa-clipboard-list mr-2"></i> Flight Plan (Instructions)</h3>
+                        <ol class="list-decimal list-inside space-y-2 text-navy-50">
+                            <li>Review the interactive <strong>Vocabulary</strong> deck.</li>
+                            <li>Engage the <strong>Comms Simulator</strong> with our AI Commander.</li>
+                            <li>Complete the <strong>Assessment</strong> to verify your readiness.</li>
+                            <li>Analyze the operational <strong>Challenges</strong> below.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Decorative Elements -->
+        <i class="fa-solid fa-compass absolute top-10 left-10 text-6xl text-white/5 opacity-20 transform -rotate-45"></i>
+        <i class="fa-solid fa-anchor absolute bottom-10 right-10 text-[150px] text-white/5 opacity-10 transform rotate-12"></i>
+    </section>
+
+    <!-- Vocabulary Section -->
+    <section id="vocabulary" class="py-20 container mx-auto px-4">
+        <div class="text-center mb-12">
+            <span class="text-aero-600 font-bold uppercase tracking-wider text-sm">Phase 1</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-navy-900 mb-4">Essential Terminology</h2>
+            <p class="text-navy-500 max-w-2xl mx-auto">Hover over the cards to reveal the English translation. Click the speaker icon to hear the standard aeronautical/naval pronunciation.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6" id="vocab-grid">
+            <!-- Cards will be generated by JS -->
+        </div>
+    </section>
+
+    <!-- AI Simulator Section -->
+    <section id="simulator" class="py-20 bg-navy-100/50 relative border-y border-navy-100">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-8 max-w-6xl mx-auto glass-panel p-8 rounded-2xl shadow-2xl">
+                
+                <div class="lg:w-1/3 flex flex-col justify-center">
+                    <span class="text-aero-600 font-bold uppercase tracking-wider text-sm mb-2 block">Phase 2</span>
+                    <h2 class="text-3xl font-bold text-navy-900 mb-4"><i class="fa-solid fa-headset mr-2 text-navy-500"></i> Comms Simulator</h2>
+                    <div class="prose text-navy-700 mb-6">
+                        <p>
+                            <strong>Your Role:</strong> You are the pilot of "Alpha-One" or the captain of "Vessel Trident".
+                        </p>
+                        <p>
+                            <strong>The AI:</strong> Commander Miller, Chief of Joint Operations / Air Traffic Control.
+                        </p>
+                        <p>
+                            Report your position (altitude/coordinates), request clearance for takeoff/docking, and acknowledge instructions using standard terminology.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-navy-900 text-aero-400 p-4 rounded-lg shadow-inner border-l-4 border-aero-500 text-sm">
+                        <p class="font-bold flex items-center gap-2 mb-1"><i class="fa-solid fa-circle-exclamation"></i> Training Feedback</p>
+                        <p class="text-navy-100">Commander Miller will correct your grammar and vocabulary in parentheses if you make a mistake. Pay attention to his feedback!</p>
+                    </div>
+                </div>
+
+                <div class="lg:w-2/3 bg-white rounded-xl shadow-lg border border-navy-100 flex flex-col h-[550px] overflow-hidden">
+                    <!-- Chat Header -->
+                    <div class="bg-navy-900 text-white p-4 flex items-center justify-between border-b-4 border-aero-500">
+                        <div class="flex items-center gap-4">
+                            <div class="relative">
+                                <div class="w-12 h-12 bg-navy-700 rounded-full flex items-center justify-center border-2 border-aero-400 text-aero-400 text-xl">
+                                    <i class="fa-solid fa-tower-observation"></i>
+                                </div>
+                                <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-navy-900 rounded-full"></span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg tracking-wide">Commander Miller</h3>
+                                <p class="text-xs text-aero-400 uppercase tracking-widest font-semibold">Joint Operations Control</p>
+                            </div>
+                        </div>
+                        <button onclick="startChat()" class="bg-navy-700 hover:bg-navy-500 text-white text-sm px-4 py-2 rounded-md transition flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i> Reset Comms
+                        </button>
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div id="chat-messages" class="flex-1 p-6 overflow-y-auto chat-container bg-[#f8fafc] flex flex-col gap-4">
+                        <!-- Messages dynamically added here -->
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="p-4 bg-white border-t border-navy-100 flex gap-3">
+                        <input type="text" id="user-input" class="flex-1 bg-navy-50 border border-navy-300 rounded-lg px-4 py-3 focus:outline-none focus:border-aero-500 focus:ring-2 focus:ring-aero-500/20 text-navy-900" placeholder="Type your radio transmission here, over..." onkeypress="handleKeyPress(event)">
+                        <button onclick="sendMessage()" class="bg-aero-600 hover:bg-aero-500 text-white px-6 py-3 rounded-lg transition font-bold tracking-wide flex items-center gap-2 shadow-md shadow-aero-500/30">
+                            TRANSMIT <i class="fa-solid fa-satellite-dish"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evaluation Section -->
+    <section id="evaluation" class="py-20 container mx-auto px-4">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-aero-600 font-bold uppercase tracking-wider text-sm">Phase 3</span>
+                <h2 class="text-3xl font-bold text-navy-900"><i class="fa-solid fa-file-signature mr-2"></i> Operational Assessment</h2>
+            </div>
+            
+            <div id="quiz-container" class="bg-white p-8 md:p-10 rounded-2xl shadow-xl border border-navy-100 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-aero-500"></div>
+                
+                <div id="question-area">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-sm font-bold text-navy-500 uppercase tracking-wider" id="question-counter">Question 1/4</span>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-6 text-navy-900" id="quiz-question">Loading module...</h3>
+                    <div id="quiz-options" class="space-y-3">
+                        <!-- Options generated dynamically -->
+                    </div>
+                </div>
+                
+                <div id="quiz-results" class="hidden text-center py-8">
+                    <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-navy-900 mb-2">Assessment Complete</h3>
+                    <p class="text-lg text-navy-600 mb-6">Your operational readiness score is:</p>
+                    <p class="text-5xl font-bold text-aero-600 mb-8" id="score-display"></p>
+                    <button onclick="resetQuiz()" class="bg-navy-900 text-white px-8 py-3 rounded-lg hover:bg-navy-700 transition font-bold tracking-wide">
+                        <i class="fa-solid fa-rotate-left mr-2"></i> Retake Assessment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenges & Ethics -->
+    <section id="challenges" class="py-20 bg-navy-900 text-white">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="text-center mb-14">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Critical Considerations in Tech & Comms</h2>
+                <p class="text-navy-300 max-w-2xl mx-auto">Operating in remote skies and deep waters presents unique challenges for integrating AI and digital tools.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Challenge 1 -->
+                <div class="bg-navy-800 p-8 rounded-2xl border border-navy-700 hover:border-aero-500/50 hover:transform hover:-translate-y-2 transition duration-300 group">
+                    <div class="w-14 h-14 bg-navy-900 rounded-lg flex items-center justify-center text-2xl text-aero-400 mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-satellite"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white">Remote Connectivity</h3>
+                    <p class="text-sm text-navy-100 leading-relaxed">
+                        <strong class="text-aero-400">The Challenge:</strong> Deep sea vessels and aircraft often lose standard internet access, relying on expensive, low-bandwidth satellite links.<br><br>
+                        <strong class="text-green-400">The Solution:</strong> Training modules like this must be designed to cache locally (offline mode), while AI interactions are synced asynchronously when bandwidth is available.
+                    </p>
+                </div>
+
+                <!-- Challenge 2 -->
+                <div class="bg-navy-800 p-8 rounded-2xl border border-navy-700 hover:border-aero-500/50 hover:transform hover:-translate-y-2 transition duration-300 group">
+                    <div class="w-14 h-14 bg-navy-900 rounded-lg flex items-center justify-center text-2xl text-red-400 mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white">Precision is Safety</h3>
+                    <p class="text-sm text-navy-100 leading-relaxed">
+                        <strong class="text-aero-400">The Challenge:</strong> In aviation and maritime ops, a misunderstood word (e.g., "cleared" vs "hold") can result in catastrophic accidents.<br><br>
+                        <strong class="text-green-400">The Solution:</strong> AI tools must emphasize standard phraseology (ICAO/IMO standards) and correct students rigorously, never hallucinating critical commands.
+                    </p>
+                </div>
+
+                <!-- Challenge 3 -->
+                <div class="bg-navy-800 p-8 rounded-2xl border border-navy-700 hover:border-aero-500/50 hover:transform hover:-translate-y-2 transition duration-300 group">
+                    <div class="w-14 h-14 bg-navy-900 rounded-lg flex items-center justify-center text-2xl text-purple-400 mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white">AI Automation Ethics</h3>
+                    <p class="text-sm text-navy-100 leading-relaxed">
+                        <strong class="text-aero-400">The Challenge:</strong> Over-reliance on AI for navigation or communication translations might degrade human situational awareness.<br><br>
+                        <strong class="text-green-400">The Solution:</strong> AI is positioned here as an <em>instructor</em>, not a crutch. The ultimate goal is human proficiency, maintaining the "human-in-the-loop" philosophy.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0b1b2b] text-center text-navy-300 py-8 border-t border-navy-800">
+        <p class="mb-2"><i class="fa-solid fa-shield-halved mr-2"></i> AeroNaval English Training Program</p>
+        <p class="text-xs text-navy-500">Designed for specialized education. Interactive AI simulation included.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- 1. VOCABULARY DATA (Spanish Front, English Back) ---
+        const vocabulario = [
+            { es: "Portaaviones", en: "Aircraft Carrier", icon: "fa-ship" },
+            { es: "Pista de aterrizaje", en: "Runway", icon: "fa-road" },
+            { es: "Autorización", en: "Clearance", icon: "fa-stamp" },
+            { es: "Despegue", en: "Takeoff", icon: "fa-plane-departure" },
+            { es: "Estribor", en: "Starboard", icon: "fa-arrow-right" },
+            { es: "Proa", en: "Bow", icon: "fa-location-arrow" },
+            { es: "Cabina de mando", en: "Cockpit", icon: "fa-chair" },
+            { es: "Aterrizaje", en: "Landing", icon: "fa-plane-arrival" }
+        ];
+
+        // Text-to-Speech
+        function playAudio(word, event) {
+            event.stopPropagation(); 
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.85; // Slightly slower for clarity
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Your browser does not support text-to-speech.");
+            }
+        }
+
+        // Render Vocabulary
+        const vocabGrid = document.getElementById('vocab-grid');
+        vocabulario.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'flip-card h-48 w-full cursor-pointer';
+            card.innerHTML = `
+                <div class="flip-card-inner relative w-full h-full rounded-2xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)]">
+                    <!-- Front (Spanish) -->
+                    <div class="flip-card-front bg-white flex flex-col items-center justify-center rounded-2xl border border-navy-100">
+                        <div class="w-16 h-16 bg-navy-50 rounded-full flex items-center justify-center mb-3 text-navy-500 text-2xl group-hover:scale-110 transition">
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900">${item.es}</h3>
+                        <p class="text-xs text-navy-400 mt-2 font-medium uppercase tracking-wider">Hover to translate</p>
+                    </div>
+                    <!-- Back (English) -->
+                    <div class="flip-card-back bg-navy-700 text-white flex flex-col items-center justify-center rounded-2xl border-2 border-aero-500 relative overflow-hidden">
+                        <!-- Decorative background icon -->
+                        <i class="fa-solid ${item.icon} absolute -right-4 -bottom-4 text-[100px] text-white/5"></i>
+                        
+                        <h3 class="text-2xl font-bold mb-6 z-10">${item.en}</h3>
+                        <button onclick="playAudio('${item.en}', event)" class="z-10 bg-aero-500 hover:bg-aero-400 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition transform hover:scale-110" title="Listen to pronunciation">
+                            <i class="fa-solid fa-volume-high text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            vocabGrid.appendChild(card);
+        });
+
+
+        // --- 2. AI SIMULATOR LOGIC (GEMINI API) ---
+        const apiKey = ""; 
+        const chatMessages = document.getElementById('chat-messages');
+        let conversationHistory = [];
+
+        const systemPrompt = `
+        You are an educational AI acting as 'Commander Miller', a strict but helpful Air Traffic Controller and Naval Joint Operations Commander.
+        The user is an English for Specific Purposes (ESP) student acting as a pilot or naval captain practicing their radio communications.
+        
+        Instructions for you (Commander Miller):
+        1. Keep responses concise, using standard aviation/naval terminology (e.g., "Roger that", "Clearance granted", "Maintain altitude").
+        2. Ask them to report their status, coordinates, or request clearance (Takeoff, Landing, or Docking).
+        3. CRITICAL RULE: If the user makes a grammatical or vocabulary mistake in English, gently point it out in parentheses at the end of your message. Example: "(Correction: Say 'Requesting clearance' instead of 'I want clearance')".
+        4. Never break character. Use only English. Always end your transmissions with "over".
+        `;
+
+        function addMessageToUI(sender, text) {
+            const msgWrapper = document.createElement('div');
+            msgWrapper.className = `flex w-full ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+            
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `max-w-[85%] rounded-2xl p-4 shadow-sm ${sender === 'user' ? 'bg-navy-700 text-white rounded-br-sm' : 'bg-white border border-navy-100 text-navy-800 rounded-bl-sm'}`;
+            
+            // Format grammatical suggestions (in parentheses)
+            let formattedText = text;
+            if (sender === 'ai' && text.includes('(') && text.includes(')')) {
+                 formattedText = text.replace(/\((Correction:.*?)\)/g, '<div class="mt-3 text-sm text-aero-700 font-medium bg-aero-50 border border-aero-200 px-3 py-2 rounded-lg flex gap-2 items-start"><i class="fa-solid fa-circle-info mt-0.5"></i> <span>$1</span></div>');
+                 // Catch "Tip:" just in case the AI uses that word instead
+                 formattedText = formattedText.replace(/\((Tip:.*?)\)/g, '<div class="mt-3 text-sm text-aero-700 font-medium bg-aero-50 border border-aero-200 px-3 py-2 rounded-lg flex gap-2 items-start"><i class="fa-solid fa-circle-info mt-0.5"></i> <span>$1</span></div>');
+            }
+
+            msgDiv.innerHTML = formattedText;
+            msgWrapper.appendChild(msgDiv);
+            chatMessages.appendChild(msgWrapper);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        async function startChat() {
+            chatMessages.innerHTML = '';
+            conversationHistory = [];
+            addMessageToUI('ai', "This is Joint Operations Control, Commander Miller speaking. Please identify yourself, state your vessel/aircraft type, and report your current status. Over.");
+        }
+
+        async function fetchGeminiResponse(userText) {
+            const maxRetries = 5;
+            const delays = [1000, 2000, 4000, 8000, 16000];
+            
+            const payload = {
+                contents: [
+                    { parts: [{ text: userText }] }
+                ],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) throw new Error('API Error');
+                    
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || "Transmission garbled. Repeat please, over.";
+                } catch (error) {
+                    if (i === maxRetries - 1) {
+                        return "SYSTEM ERROR: Signal lost. Unable to reach Command server. Check API connection.";
+                    }
+                    await new Promise(resolve => setTimeout(resolve, delays[i]));
+                }
+            }
+        }
+
+        async function sendMessage() {
+            const inputField = document.getElementById('user-input');
+            const text = inputField.value.trim();
+            if (!text) return;
+
+            inputField.value = '';
+            inputField.disabled = true;
+
+            addMessageToUI('user', text);
+            conversationHistory.push({role: "user", content: text});
+
+            // Typing indicator
+            const indicatorWrapper = document.createElement('div');
+            indicatorWrapper.id = 'typing-indicator';
+            indicatorWrapper.className = 'flex w-full justify-start';
+            indicatorWrapper.innerHTML = `
+                <div class="bg-white border border-navy-100 text-navy-400 rounded-2xl rounded-bl-sm p-4 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-radar fa-spin"></i> Receiving transmission...
+                </div>`;
+            chatMessages.appendChild(indicatorWrapper);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            let promptText = "Radio Transcript:\n";
+            conversationHistory.slice(-4).forEach(msg => {
+                promptText += `${msg.role === 'user' ? 'Operator' : 'Commander Miller'}: ${msg.content}\n`;
+            });
+            promptText += "Commander Miller: [Respond based on instructions, end with 'over']";
+
+            const aiResponse = await fetchGeminiResponse(promptText);
+            
+            document.getElementById('typing-indicator').remove();
+            
+            addMessageToUI('ai', aiResponse);
+            conversationHistory.push({role: "ai", content: aiResponse});
+            
+            inputField.disabled = false;
+            inputField.focus();
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        startChat();
+
+
+        // --- 3. QUIZ LOGIC ---
+        const quizData = [
+            {
+                question: "Which of the following terms refers to the right side of a ship or aircraft?",
+                options: ["Bow", "Port", "Starboard", "Runway"],
+                correct: 2
+            },
+            {
+                question: "If Commander Miller says 'You are cleared for takeoff', what does it mean?",
+                options: ["You must abort the flight.", "You have authorization to begin your flight.", "You must clean the runway.", "You are lost on the radar."],
+                correct: 1
+            },
+            {
+                question: "What is the English term for 'Portaaviones'?",
+                options: ["Submarine", "Helipad", "Control Tower", "Aircraft Carrier"],
+                correct: 3
+            },
+            {
+                question: "Which part of an aircraft is known as the 'Cabina de mando'?",
+                options: ["The Cockpit", "The Tail", "The Wing", "The Landing Gear"],
+                correct: 0
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const q = quizData[currentQuestion];
+            document.getElementById('question-counter').textContent = `Question ${currentQuestion + 1}/${quizData.length}`;
+            document.getElementById('quiz-question').textContent = q.question;
+            
+            const optionsDiv = document.getElementById('quiz-options');
+            optionsDiv.innerHTML = '';
+            
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-xl border-2 border-navy-100 hover:bg-navy-50 hover:border-aero-400 transition duration-200 text-lg font-medium text-navy-800 flex justify-between items-center group';
+                btn.innerHTML = `<span>${opt}</span> <i class="fa-solid fa-chevron-right text-navy-300 group-hover:text-aero-500 transition"></i>`;
+                btn.onclick = () => checkAnswer(index);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(index) {
+            if (index === quizData[currentQuestion].correct) {
+                score++;
+            }
+            currentQuestion++;
+            
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('question-area').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+            document.getElementById('score-display').textContent = `${score} / ${quizData.length}`;
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('question-area').classList.remove('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            loadQuestion();
+        }
+
+        loadQuestion();
+
+    </script>
+</body>
+</html>
